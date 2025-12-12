@@ -8,7 +8,7 @@ ARGS="-w 800 -h 600 -o test_output.png"
 
 # Запуск Java-программы
 echo "Running: python $SCRIPT_PATH $ARGS"
-python "$SCRIPT_PATH" $ARGS
+poetry run python "$SCRIPT_PATH" $ARGS
 
 # Проверка кода возврата
 EXIT_CODE=$?
