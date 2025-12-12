@@ -8,6 +8,9 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.11"
+numpy = "^2.3.5"
+pillow = "^12.0.0"
+mypy = "^1.19.0"
 
 
 [tool.poetry.group.dev.dependencies]
@@ -20,6 +23,7 @@ pytest-deadfixtures = "*"
 pytest-mock = "*"
 pytest-repeat = "*"
 pytest-asyncio = "*"
+viztracer = "^1.1.1"
 
 [build-system]
 requires = ["poetry-core"]
@@ -78,3 +82,6 @@ split-on-trailing-comma = false
 
 [tool.ruff.lint.pylint]
 max-args = 7
+
+[tool.pytest.ini_options]
+pythonpath = ["./src"]
