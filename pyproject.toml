@@ -24,6 +24,7 @@ pytest-mock = "*"
 pytest-repeat = "*"
 pytest-asyncio = "*"
 viztracer = "^1.1.1"
+pytest-benchmark = "^5.2.3"
 
 [build-system]
 requires = ["poetry-core"]
