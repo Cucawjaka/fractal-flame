@@ -32,6 +32,16 @@ Run linters:
 
 Run Black Box Tests:
   stage: blackbox-tests
+    variables:
+    POETRY_HOME: "/opt/poetry"
+    POETRY_VIRTUALENVS_IN_PROJECT: true
+    POETRY_NO_INTERACTION: 1
+    PYTHONUNBUFFERED: 1
+    PYTHONDONTWRITEBYTECODE: 1
   script:
+    - export PATH="$POETRY_HOME/bin:$PATH"
+    - apt-get update && apt-get install -y curl xxd
+    - curl -sSL https://install.python-poetry.org | python -
+    - poetry install --no-root --with dev
     - ./tests/run.sh tests/cases src/main.py
 
