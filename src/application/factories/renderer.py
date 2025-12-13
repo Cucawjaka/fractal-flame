@@ -15,7 +15,6 @@ class RendererFactory:
         palette: Palette,
         affine_array: list[Affine],
         variations: list[tuple[IVariation, float]],
-        seed: int,
     ) -> IRenderer:
         """Функция создания объекта.
 
@@ -28,5 +27,5 @@ class RendererFactory:
 
         """
         if threads == 1:
-            return SimpleRenderer(palette, affine_array, variations, seed)
-        return MultiprocessingRenderer(palette, affine_array, variations, seed)
+            return SimpleRenderer(palette, affine_array, variations)
+        return MultiprocessingRenderer(palette, affine_array, variations)
