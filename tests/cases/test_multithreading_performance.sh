@@ -10,7 +10,7 @@ measure_time() {
 
     # Измерение времени выполнения
     START_TIME=$(date +%s)
-    poetry run python "$PYTHON_PATH" -w 1920 -h 1080 -t "$threads" -o "$output_file" -i 500000
+    poetry run python "$PYTHON_PATH" -w 1920 -h 1080 -t "$threads" -o "$output_file"
     EXIT_CODE=$?
     END_TIME=$(date +%s)
 
