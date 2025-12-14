@@ -102,10 +102,10 @@ class MultiprocessingRenderer:
     ) -> None:
         for shm_hits, shm_colors in shms:
             hits: npt.NDArray[np.uint32] = np.ndarray(
-                shape, dtype=np.uint32, buffer=shm_hits.buf
+                shape, dtype=np.uint32, buffer=shm_hits.buf, offset=0
             )
             colors: npt.NDArray[np.float32] = np.ndarray(
-                (*shape, CHANNELS), dtype=np.float32, buffer=shm_colors.buf
+                (*shape, CHANNELS), dtype=np.float32, buffer=shm_colors.buf, offset=0
             )
 
             plot.merge_plot(hits, colors)

@@ -167,12 +167,14 @@ class Plot:
             shape=(height, width),
             dtype=np.uint32,
             buffer=plot._shm_hits.buf,  # noqa: SLF001
+            offset=0,
         )
 
         plot._colors = np.ndarray(  # noqa: SLF001
             shape=(height, width, CHANNELS),
             dtype=np.float32,
             buffer=plot._shm_colors.buf,  # noqa: SLF001
+            offset=0,
         )
 
         return plot
