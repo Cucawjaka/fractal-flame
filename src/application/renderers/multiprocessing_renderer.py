@@ -123,13 +123,17 @@ class MultiprocessingRenderer:
             )
 
             hits: npt.NDArray[np.uint32] = np.ndarray(
-                (params.height, params.width), dtype=np.uint32, buffer=shm_hits.buf
+                (params.height, params.width),
+                dtype=np.uint32,
+                buffer=shm_hits.buf,
+                offset=0,
             )
             hits.fill(0)
             colors: npt.NDArray[np.float32] = np.ndarray(
                 (params.height, params.width, CHANNELS),
                 dtype=np.float32,
                 buffer=shm_colors.buf,
+                offset=0,
             )
             colors.fill(0)
 
